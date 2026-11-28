@@ -3,173 +3,248 @@
 **Your Voice-First Real Estate Business Partner**  
 *"One person. One voice. An entire real estate business operation."*
 
-> **Demo Data & Simulation Disclosure**: All customer leads, phone numbers, Bhubaneswar property listings, builder projects, consultants, simulated telephone calls, and calendar slots seeded in development/demo mode are **fictional demonstration data**. No real telephone calls, SMS messages, or WhatsApp messages are sent, and no paid external AI or telephony API keys are required. Synthetic demo seeding and one-click demo sessions are **disabled when `APP_ENV=production`**.
+Apna Ghar Mitra is a voice-first real estate business management application designed specifically for independent property consultants, channel partners, and small brokerages in India. It empowers a single consultant to manage buyer enquiries, inventory, site visits, follow-up reminders, and sales performance through natural voice commands or text interactions.
 
 ---
 
-## 1. Product Overview
+## 1. Application Overview
 
-Apna Ghar Mitra is a full-stack, database-backed, voice-first business operating system built for solo real estate professionals and small brokerages in India. Through natural Hindi, Hinglish, and English voice commands (with an always-available text fallback), a consultant can capture buyer requirements, match and compare verified inventory, run simulated customer calls, schedule conflict-free `Asia/Kolkata` site visits, manage follow-ups, track consultant and monthly conversion performance, and learn Indian real estate best practices.
+Real estate consultants often balance multiple disconnected tools—spreadsheets, chat threads, paper notes, and calendar reminders. Important follow-ups get missed, property inquiries are delayed, and valuable client requirements fall through the cracks.
 
-## 2. Problem & Solution
+**Apna Ghar Mitra** unifies these operations into a single intuitive, voice-enabled workspace:
+- **Voice-Driven Efficiency**: Consult, search, match, and schedule through voice in Hindi, Hinglish, or English.
+- **Client & Lead Lifecycle**: Track prospective buyers from first inquiry to property match, site visit, negotiation, and closure.
+- **Verified Property Inventory**: Browse residential apartments, plots, villas, and commercial spaces with architectural photography and side-by-side comparison.
+- **Operational Discipline**: Schedule conflict-free site visits, receive follow-up alerts, and monitor conversion metrics in real time.
 
-- **Problem:** Independent property consultants and channel partners juggle buyer discovery, inventory tracking, site visits, follow-ups, and sales targets across fragmented spreadsheets and chat apps—causing missed follow-ups, double-booked site visits, inconsistent consultant handoffs, and lost deals.
-- **Solution:** A unified voice-first CRM & operations platform with a 9-stage deterministic intent/confirmation pipeline, strict available-only property matching & side-by-side comparison, slot-conflict prevention, role-based bearer authentication, CSV/Excel import-export with data provenance tracking, and live SQL business intelligence.
+---
+
+## 2. Application Screenshots
+
+All screenshots are captured directly from the latest running application interface:
+
+### Consultant Login Portal
+Branded secure entrance supporting consultant credentials and quick demonstration access.
+![Consultant Login Portal](docs/screenshots/login.png)
+
+### Business Dashboard
+Central command dashboard with real-time KPI metrics, monthly target progress, follow-up alerts, and pipeline snapshots.
+![Business Dashboard](docs/screenshots/dashboard.png)
+
+### Mitra Voice Assistant
+Multilingual voice assistant interface with central mic control, language selection, quick suggestion pills, and structured query responses.
+![Mitra Voice Assistant](docs/screenshots/voice-assistant.png)
+
+### Lead Management CRM
+Comprehensive customer pipeline displaying enquiry stage, requirements, budget, priority, and one-click actions.
+![Lead Management CRM](docs/screenshots/leads-crm.png)
+
+### Property Inventory
+Verified property catalog with architectural photography, locality badges, configuration details, price per sq ft, and status indicators.
+![Property Inventory](docs/screenshots/properties.png)
+
+### Property Details & Image Gallery
+Interactive property details modal featuring high-resolution photography, thumbnail gallery, comprehensive specifications, and transparent demo disclosures.
+![Property Details](docs/screenshots/property-details.png)
+
+### Side-by-Side Property Comparison
+Comparative evaluation tool comparing prices, price per sq ft, built-up vs. carpet areas, facing, and amenities across selected properties.
+![Property Comparison](docs/screenshots/property-comparison.png)
+
+### Appointments & Site Visits
+Site visit calendar and scheduling manager with slot-conflict prevention and status tracking.
+![Appointments & Site Visits](docs/screenshots/appointments.png)
+
+### Follow-up & Reminder Management
+Categorized follow-up hub organizing tasks by priority and urgency (Overdue, Due Today, Upcoming, and Completed).
+![Follow-up & Reminder Management](docs/screenshots/followups.png)
+
+### Sales Analytics & Reports
+Business intelligence suite providing lead generation trends, conversion funnels, monthly/quarterly targets, and consultant activity.
+![Sales Analytics & Reports](docs/screenshots/reports.png)
+
+### Data Management & Provenance
+Data import/export center supporting CSV and Excel datasets, template downloads, and record provenance tracking.
+![Data Management](docs/screenshots/data-management.png)
+
+---
 
 ## 3. Key Features
 
-- **Secure Consultant Portal & RBAC**: Branded login/registration UI (`LoginPage`), HMAC-SHA256 Bearer authentication (`POST /api/auth/login`, `/api/auth/register`, `/api/auth/me`), automatic `401` session-expiration redirect, role-based access control (`admin`, `manager`, `consultant`), contact masking for non-demo leads on unauthenticated endpoints, and dev-only Demo Mode (`disabled in production`).
-- **Mitra Voice Assistant**: Central microphone control with 9 explicit UI states, multilingual deterministic intent parsing (Hindi, Hinglish, English, Odia/regional script detection), clarification prompts for ambiguous commands, confirmation gates before DB mutations, cancellation safety, and text-input fallback.
-- **Smart Lead CRM & Lifecycle**: Full CRUD, duplicate protection, stage pipeline (`New` -> `Contacted` -> `Qualified` -> `Property Matched` -> `Site Visit Scheduled` -> `Negotiation` -> `Converted` / `Lost`), consultant assignment sync, and interaction timeline.
-- **Property Inventory, Matching & Comparison**: Full CRUD, deterministic matching excluding `Sold`/`Reserved`/`Unavailable` inventory, and side-by-side comparison (`POST /api/properties/compare`) evaluating price, ₹/sq ft, super built-up vs carpet area, and amenities.
-- **Customer Calling Simulator**: Explicitly labeled (`DEMO SIMULATION — NO REAL CALL PLACED`) interactive calling workflow behind a modular `TelephonyAdapter`.
-- **Appointments & Site Visits**: `Asia/Kolkata` slot availability checking, double-booking prevention, and automated lead timeline updates.
-- **Follow-up & Reminder Manager**: `Overdue`, `Today`, `Upcoming`, and `Completed` buckets with priority filtering and in-app notifications.
-- **Sales Reports & Consultant Analytics**: Dynamic SQL KPIs, configurable Monthly/Quarterly targets, 6 Recharts visualizations, and 12-consultant performance reporting (`GET /api/reports/consultants`).
-- **Data Management & Provenance**: `.csv` / `.xlsx` preview & commit import with duplicate/validation checks, formula-injection-safe CSV exports, and source/verification audit tracking.
-- **Mitra Academy**: 20 structured real estate training modules with interactive quizzes and educational disclaimers.
+- **Multilingual Voice Assistant**: Natural voice interaction supporting Hindi, Hinglish, and English, with an always-ready text input alternative. Includes confirmation gates before critical changes and real estate domain explanations.
+- **Lead CRM & Pipeline**: Full lifecycle tracking (`New` &rarr; `Contacted` &rarr; `Qualified` &rarr; `Property Matched` &rarr; `Site Visit Scheduled` &rarr; `Negotiation` &rarr; `Converted` / `Lost`) with duplicate detection and client requirements.
+- **Property Management & Photo Galleries**: Browse, filter, search, and update property listings with categorized architectural photos, pricing, and availability states.
+- **Smart Property Matching**: Instant deterministic matching connecting buyer preferences (locality, budget, configuration) with available inventory.
+- **Property Comparison**: Direct side-by-side analysis of 2 to 3 properties evaluating total price, rate per sq ft, carpet area, parking, and amenities.
+- **Appointment Scheduling**: Conflict-free site visit booking aligned with consultant availability.
+- **Follow-up Reminders**: Task manager with clear urgency buckets (`Overdue`, `Today`, `Upcoming`, `Completed`) ensuring no prospect is forgotten.
+- **Business Performance Dashboard**: Visual summary of active leads, active inventory, completed visits, closed revenue, and monthly target attainment.
+- **Sales Reports & Analytics**: Interactive charts showing lead sources, conversion funnels, revenue milestones, and consultant performance.
+- **Data Import & Export**: Import client and inventory records from CSV or Excel files with preview validation, and export clean data spreadsheets.
+- **Mitra Academy**: Built-in learning center with structured modules and interactive quizzes covering real estate documentation, RERA guidelines, and client management.
 
-## 4. Technology Stack
+---
 
-- **Frontend**: React 18, TypeScript, Vite 6, Tailwind CSS, Lucide React, React Router, TanStack Query, React Hook Form + Zod, Recharts, Web Speech API (`SpeechRecognition` + `SpeechSynthesis`), Vitest.
-- **Backend**: Python 3.11, FastAPI, SQLAlchemy 2.0, Pydantic v2, SQLite, Alembic, Bcrypt, Pytest.
-- **DevOps**: Docker, Docker Compose, Nginx reverse proxy.
+## 4. How to Use the Application
 
-## 5. Architecture
+1. **Sign In**: Launch the application and sign in with your consultant credentials or enter through the demonstration workspace.
+2. **Review the Dashboard**: Check your daily KPI summary, overdue follow-ups, and upcoming site visits.
+3. **Capture Client Enquiries**: Use the Voice Assistant or the Leads CRM to record new buyer requirements (budget, location, BHK configuration).
+4. **Match Properties**: Run the smart matcher to find available properties matching the buyer's criteria.
+5. **Compare Options**: Select suitable properties and open the side-by-side comparison table to review pricing, carpet areas, and amenities.
+6. **Schedule Site Visits**: Book site visit appointments for interested clients with automatic conflict checks.
+7. **Manage Follow-ups**: Review and complete pending follow-up reminders.
+8. **Track Progress**: Inspect sales analytics and monthly target completion in the Reports section.
 
-```mermaid
-flowchart LR
-  U["User (Voice / Text / Browser)"] --> FE["React + Vite + Nginx (:3000 / :5173)"]
-  FE -->|"Bearer Auth + JSON/FormData (/api/*)"| API["FastAPI Backend (:8000)"]
-  API --> AUTH["HMAC-SHA256 Auth & RBAC (security.py)"]
-  API --> ORCH["Voice Orchestrator & Intent Parser"]
-  ORCH -->|"Clarify / Confirmation Token"| FE
-  ORCH -->|"Approved Actions"| SVC["Domain Services (Lead, Property, Appt, Reminder, Analytics)"]
-  API --> SVC
-  SVC --> DB["SQLAlchemy ORM + Alembic -> SQLite (/app/data/apna_ghar_mitra.db)"]
-```
+*Note: Available capabilities and administrative actions adjust automatically based on user role assignments.*
 
-See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the detailed 9-stage voice pipeline breakdown.
+---
 
-## 6. Genuine Application Screenshots
+## 5. Technology Stack
 
-Captured live from the running Dockerized application (`1440x900` viewport):
+### Frontend
+- **Framework & Language**: React 18, TypeScript
+- **Build Tool**: Vite 6
+- **Styling**: Tailwind CSS, Lucide React
+- **State & Data Fetching**: TanStack Query (React Query)
+- **Forms & Validation**: React Hook Form, Zod
+- **Visualizations**: Recharts
+- **Voice & Speech**: Web Speech API (`SpeechRecognition` & `SpeechSynthesis`) with Kokoro-82M neural TTS integration
 
-| Screen | Preview |
-|---|---|
-| **Consultant Login Portal** | ![Login](docs/screenshots/login.png) |
-| **Voice Assistant** | ![Voice Assistant](docs/screenshots/voice-assistant.png) |
-| **Business Dashboard** | ![Dashboard](docs/screenshots/dashboard.png) |
-| **Leads CRM** | ![Leads CRM](docs/screenshots/leads-crm.png) |
-| **Property Inventory** | ![Properties](docs/screenshots/properties.png) |
-| **Property Comparison** | ![Property Comparison](docs/screenshots/property-comparison.png) |
-| **Appointments Calendar** | ![Appointments](docs/screenshots/appointments.png) |
-| **Follow-up Reminders** | ![Follow-ups](docs/screenshots/followups.png) |
-| **Sales & Consultant Reports** | ![Sales Reports](docs/screenshots/reports.png) |
-| **Data Management & Provenance** | ![Data Management](docs/screenshots/data-management.png) |
+### Backend
+- **Framework**: Python 3.11, FastAPI
+- **ORM & Data Layer**: SQLAlchemy 2.0, Alembic
+- **Validation**: Pydantic v2
+- **Audio & TTS**: Soundfile, Kokoro engine support
 
-## 7. Local Setup
+### Database
+- **Database Engine**: SQLite
+
+### DevOps & Testing
+- **Containerization**: Docker, Docker Compose
+- **Web Server / Reverse Proxy**: Nginx
+- **Automated Testing**: Vitest (Frontend), Pytest (Backend), Playwright (E2E & Screenshots)
+
+---
+
+## 6. Installation and Local Setup
 
 ### Prerequisites
-- Python 3.11+
-- Node.js 20+ and npm
+- **Python**: Version 3.11 or higher
+- **Node.js**: Version 20 or higher (with npm)
+- **Git**
 
-### Backend Setup
-```powershell
+### 1. Clone the Repository
+```bash
+git clone https://github.com/badalsahu200ns-png/apna-ghar-mitra.git
+cd apna-ghar-mitra
+```
+
+### 2. Backend Setup
+```bash
 cd backend
+
+# Create and activate virtual environment
 python -m venv .venv
+
+# Windows PowerShell:
 .\.venv\Scripts\Activate.ps1
-# macOS/Linux: source .venv/bin/activate
+# macOS / Linux:
+# source .venv/bin/activate
+
+# Install dependencies
 pip install -r requirements.txt
+
+# Run database migrations and seed demonstration data
 alembic upgrade head
 python ..\scripts\init_db.py
+
+# Start backend server
 uvicorn app.main:app --reload --port 8000
 ```
+The backend API documentation is available at `http://localhost:8000/docs`.
 
-### Frontend Setup
-```powershell
+### 3. Frontend Setup
+In a new terminal window:
+```bash
 cd frontend
+
+# Install dependencies
 npm install
+
+# Start Vite development server
 npm run dev
 ```
-Open `http://localhost:5173`. Backend Swagger UI (in non-production mode) is at `http://localhost:8000/docs`.
+Open `http://localhost:5173` in your browser.
 
-## 8. Docker One-Command Setup
+---
+
+## 7. Docker One-Command Setup
+
+If Docker and Docker Compose are installed on your system, you can build and start the entire stack with a single command:
 
 ```bash
 docker compose up --build
 ```
-- Frontend UI (Nginx proxy): `http://localhost:3000`
-- Backend API: `http://localhost:8000`
-- Persistent database volume: `apna_ghar_sqlite_data` mounted at `/app/data/apna_ghar_mitra.db`
 
-## 9. Environment Configuration
+- **Frontend Application**: `http://localhost:3000`
+- **Backend API**: `http://localhost:8000`
 
-Copy `.env.example` to `.env` before customizing settings (never commit `.env` to Git):
+---
 
-| Variable | Default (`development`) | Description |
-|---|---|---|
-| `APP_ENV` | `development` | `development`, `test`, or `production`. In `production`, demo sessions and demo seeding are disabled. |
-| `DEBUG` | `false` | Must be `false` in `production` (startup fails otherwise). |
-| `REQUIRE_AUTH` | `true` | Enforces Bearer authentication on all CRM, Ops, Assistant, Reports, and Data Management endpoints. |
-| `AUTH_SECRET_KEY` | Ephemeral in dev | **Mandatory 32+ char random secret in `production`** (e.g. `openssl rand -hex 32`). Startup aborts if missing or weak in production. |
-| `ACCESS_TOKEN_TTL_SECONDS` | `28800` | Bearer token lifetime (8 hours default). |
-| `DEMO_USER_PASSWORD` | Random if unset | Optional local dev password for `aarav_demo` (never hardcoded in source). |
-| `INITIAL_ADMIN_USERNAME` / `INITIAL_ADMIN_PASSWORD` | Unset | Optional bootstrap admin credentials when starting `production` on an empty DB. |
-| `DATABASE_URL` | `sqlite:///./data/apna_ghar_mitra.db` | SQLAlchemy database connection string. |
-| `TIMEZONE` | `Asia/Kolkata` | Slot scheduling and follow-up date timezone. |
-| `CORS_ORIGINS` | `http://localhost:5173,http://localhost:3000,...` | Explicit comma-separated origin allowlist (wildcard `*` forbidden in production). |
-| `VITE_API_BASE_URL` | `http://localhost:8000/api` (`/api` in Docker) | Frontend API base URL. |
+## 8. Demo and Data Disclosure
 
-## 10. Database Migrations, Backup & Restore
+- **Demonstration Records**: All customer leads, phone numbers, Bhubaneswar property listings, builder projects, and calendar slots provided in development/demo mode are **fictional demonstration data**.
+- **Simulated Communications**: The customer calling simulator and messaging workflows are strictly interactive demonstrations. No real telephone calls, SMS messages, or WhatsApp messages are transmitted.
+- **External Integrations**: Third-party portal sync and voice synthesis capabilities operate in demonstration mode and depend on your local environment configuration.
+- **Production Safety**: Demonstration session shortcuts and synthetic seeding are disabled automatically when configured for production environments.
 
-- **Migrations (Alembic):**
-  ```powershell
-  cd backend
-  .\.venv\Scripts\alembic.exe upgrade head
-  ```
-- **Online SQLite Backup (Local or Docker):**
-  ```powershell
-  # Local:
-  .\backend\.venv\Scripts\python.exe scripts/backup_restore.py backup --output backups/agm_backup.db
+---
 
-  # Docker (hot online backup from named volume):
-  docker compose exec backend python -c "import sqlite3; s=sqlite3.connect('/app/data/apna_ghar_mitra.db'); d=sqlite3.connect('/app/data/backup.db'); s.backup(d); d.close(); s.close()"
-  docker cp apna-ghar-mitra-backend:/app/data/backup.db ./agm_backup.db
-  ```
-- **Verified SQLite Restore:**
-  ```powershell
-  # Local:
-  .\backend\.venv\Scripts\python.exe scripts/backup_restore.py restore --input backups/agm_backup.db --yes
+## 9. Project Structure
 
-  # Docker:
-  docker compose stop backend
-  docker cp ./agm_backup.db apna-ghar-mitra-backend:/app/data/apna_ghar_mitra.db
-  docker compose start backend
-  ```
-- **Safe Initialization & Reset Guard:** Running `scripts/init_db.py` preserves existing records (`seeded: False`). `scripts/init_db.py --reset` and `POST /api/settings/reset-demo` are blocked outside `development`/`test` and require `admin` role when authenticated.
+```text
+apna-ghar-mitra/
+├── backend/                  # FastAPI backend application
+│   ├── alembic/              # Database schema migrations
+│   ├── app/                  # Application core, API routes, models & services
+│   └── tests/                # Automated backend test suite (Pytest)
+├── frontend/                 # React + TypeScript single-page application
+│   ├── public/               # Static assets, branding logo & favicon
+│   ├── src/                  # Components, pages, context, hooks & services
+│   └── src/test/             # Automated frontend test suite (Vitest)
+├── docs/                     # Documentation & technical reports
+│   └── screenshots/          # Application screenshot library
+├── scripts/                  # Database initialization and maintenance utilities
+├── docker-compose.yml        # Multi-container Docker deployment configuration
+└── README.md                 # Primary project documentation
+```
 
-## 11. API Documentation
+---
 
-- **Public Endpoints:** `GET /`, `GET /api/health`, `GET /api/auth/config`, `POST /api/auth/login`, `POST /api/auth/register` (restricted in production once initialized), `POST /api/auth/demo-session` (disabled in production with `403`).
-- **Protected Endpoints (`Authorization: Bearer <token>`):**
-  - Auth: `GET /api/auth/me`
-  - Dashboard & Reports: `GET /api/dashboard/summary`, `GET /api/reports/sales`, `GET /api/reports/conversions`, `GET /api/reports/consultants`, `GET/PUT /api/reports/targets`
-  - Leads: `GET/POST /api/leads`, `GET/PUT/DELETE /api/leads/{id}`, `GET/POST /api/leads/{id}/interactions`
-  - Properties: `GET/POST /api/properties`, `POST /api/properties/match`, `POST /api/properties/compare`, `GET/PUT/DELETE /api/properties/{id}`
-  - Appointments & Follow-ups: `GET/POST/PUT/DELETE /api/appointments`, `GET /api/appointments/available-slots`, `GET/POST/PUT/DELETE /api/reminders`, `POST /api/calls/simulate`
-  - Data Management: `GET /api/data/overview`, `GET /api/data/consultants`, `GET /api/data/projects`, `POST /api/data/{leads|properties}/preview`, `POST /api/data/{leads|properties}/import`, `GET /api/data/{leads|properties}/export`, `PUT /api/data/provenance/{entity_type}/{entity_id}` (`admin`/`manager` only)
-  - Assistant & Academy & Settings: `POST /api/assistant/message`, `POST /api/assistant/confirm`, `GET /api/academy/modules`, `POST /api/academy/progress`, `GET/PUT /api/settings/profile`, `POST /api/settings/reset-demo` (`admin` only, dev/test only)
+## 10. Automated Testing
 
-## 12. Testing Instructions
+Run the automated test suites to verify system functionality:
 
-```powershell
-# Backend Pytest Suite (17 tests)
-cd apna-ghar-mitra
-.\backend\.venv\Scripts\pytest.exe -v
-
-# Frontend Vitest Suite (8 tests) & TypeScript Production Build
+```bash
+# Frontend Vitest Suite
 cd frontend
 npm test
-npm run build
+
+# Backend Pytest Suite
+cd backend
+pytest -v
 ```
+
+---
+
+## 11. License
+
+This project is licensed under the terms of the [MIT License](LICENSE).
+
+---
+
+## 12. Author & Repository
+
+- **Repository**: [https://github.com/badalsahu200ns-png/apna-ghar-mitra](https://github.com/badalsahu200ns-png/apna-ghar-mitra)
+- **Maintainer**: Badal Sahu
