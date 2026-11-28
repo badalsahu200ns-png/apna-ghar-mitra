@@ -1,0 +1,33 @@
+from app.models.entities import (
+    Appointment,
+    AssistantLog,
+    BuilderProject,
+    Consultant,
+    Conversion,
+    Interaction,
+    Lead,
+    LearningModule,
+    LearningProgress,
+    Notification,
+    Property,
+    Reminder,
+    SalesTarget,
+    User,
+)
+
+__all__ = [
+    "User",
+    "Consultant",
+    "BuilderProject",
+    "Lead",
+    "Property",
+    "Appointment",
+    "Reminder",
+    "Interaction",
+    "Conversion",
+    "SalesTarget",
+    "Notification",
+    "LearningModule",
+    "LearningProgress",
+    "AssistantLog",
+]

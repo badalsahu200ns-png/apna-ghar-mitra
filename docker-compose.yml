@@ -1,0 +1,48 @@
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+      args:
+        INSTALL_TTS: ${INSTALL_TTS:-false}
+    container_name: apna-ghar-mitra-backend
+    ports:
+      - "8000:8000"
+    environment:
+      APP_NAME: Apna Ghar Mitra
+      APP_ENV: development
+      DEBUG: "false"
+      REQUIRE_AUTH: "true"
+      AUTH_SECRET_KEY: ${AUTH_SECRET_KEY:-}
+      DATABASE_URL: sqlite:////app/data/apna_ghar_mitra.db
+      TIMEZONE: Asia/Kolkata
+      CORS_ORIGINS: http://localhost:3000,http://localhost:5173,http://127.0.0.1:3000
+      ENABLE_NEURAL_TTS: ${ENABLE_NEURAL_TTS:-false}
+      ENABLE_LLM_ADAPTER: "false"
+      LLM_PROVIDER: none
+    volumes:
+      - apna_ghar_sqlite_data:/app/data
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/health')"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        VITE_API_BASE_URL: /api
+    container_name: apna-ghar-mitra-frontend
+    ports:
+      - "3000:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  apna_ghar_sqlite_data:

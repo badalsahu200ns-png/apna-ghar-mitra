@@ -1,0 +1,8 @@
+# Optional local neural TTS dependencies for hexgrad/Kokoro-82M (CPU-compatible)
+# Install CPU PyTorch first for lean ~127 MB wheel (vs ~2.5 GB CUDA build):
+#   pip install --index-url https://download.pytorch.org/whl/cpu torch
+kokoro>=0.9.4
+misaki[en]>=0.9.4
+soundfile>=0.12.1
+espeakng-loader>=0.2.4
+psutil>=5.9.0
